@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services & Pricing | HKNWBLD Solutions</title>
+    <meta name="description" content="Fixed-scope technical services. Systems structured around outcomes, durability, and client ownership.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #F4F4F6;    /* Warm Gray */
+            --text-primary: #0B0B0B;  /* Midnight Black */
+            --accent: #00D1C1;        /* Electric Teal */
+            --secondary: #2E2E2E;     /* Charcoal */
+            --white: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--text-primary);
+        }
+
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.6; 
+        }
+
+        .clean-card {
+            background: var(--white);
+            border: 1px solid rgba(11, 11, 11, 0.05);
+            border-radius: 4px; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        
+        .clean-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            border-color: var(--accent);
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border-radius: 4px;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 209, 193, 0.3);
+        }
+
+        .nav-link {
+            color: var(--secondary);
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .stat-card {
+            border-left: 3px solid var(--accent);
+        }
+        
+        .pill-tag {
+            background-color: #E0F7F5;
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Header -->
+    <header class="p-6 flex justify-between items-center border-b border-gray-200 bg-[#F4F4F6]/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center gap-4">
+            <a href="landing_page_template.html" class="flex items-center gap-2 text-[#0B0B0B] hover:text-[#00D1C1] transition-colors group">
+                <div class="w-8 h-8 bg-[#0B0B0B] group-hover:bg-[#00D1C1] transition-colors flex items-center justify-center rounded-sm">
+                    <span class="text-white font-display font-bold text-lg">H</span>
+                </div>
+                <span class="font-display font-bold text-xl tracking-tight">HKNWBLD</span>
+            </a>
+        </div>
+        
+        <nav class="hidden md:flex items-center space-x-8 text-sm">
+            <a href="landing_page_template.html#problem" class="nav-link">The Debt</a>
+            <a href="#" class="nav-link text-[#00D1C1]">Pricing & Scope</a>
+            <a href="https://x.com/hunterknewbold" target="_blank" class="font-mono font-bold text-black lowercase text-xs hover:text-[#00D1C1] transition-colors">@hunterknewbold</a>
+        </nav>
+        
+        <a href="https://meetings-na2.hubspot.com/hunter-newbold" class="btn-primary px-5 py-2 text-sm">Start a Project</a>
+    </header>
+
+    <!-- Pricing Philosophy Hero -->
+    <section class="max-w-7xl mx-auto px-6 py-24 text-center">
+        <div class="inline-block pill-tag mb-8">
+            Service Philosophy
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-8 text-[#0B0B0B]">
+            Outcomes. <br>
+            Durability. <br>
+            <span class="text-[#00D1C1]">Ownership.</span>
+        </h1>
+        
+        <p class="text-lg text-[#2E2E2E] max-w-3xl mx-auto mb-12 leading-relaxed">
+            We do not sell time, tools, or subscriptions. Services are structured around 
+            <span class="font-semibold">diagnostic depth</span>, 
+            <span class="font-semibold">architectural responsibility</span>, and 
+            <span class="font-semibold">documentation quality</span>—not urgency or dependence.
+        </p>
+
+        <!-- Pricing Rules Grid -->
+        <div class="grid md:grid-cols-4 gap-4 max-w-5xl mx-auto text-left">
+            <div class="p-6 clean-card stat-card">
+                <div class="text-[#00D1C1] font-display font-bold text-xl mb-2">01</div>
+                <div class="font-bold text-sm text-[#0B0B0B]">Fixed Scope</div>
+                <div class="text-xs text-[#2E2E2E] mt-1">Flat fees preferred.</div>
+            </div>
+            <div class="p-6 clean-card stat-card">
+                <div class="text-[#00D1C1] font-display font-bold text-xl mb-2">02</div>
+                <div class="font-bold text-sm text-[#0B0B0B]">Ownership</div>
+                <div class="text-xs text-[#2E2E2E] mt-1">You own all data & docs.</div>
+            </div>
+            <div class="p-6 clean-card stat-card">
+                <div class="text-[#00D1C1] font-display font-bold text-xl mb-2">03</div>
+                <div class="font-bold text-sm text-[#0B0B0B]">Zero Lock-In</div>
+                <div class="text-xs text-[#2E2E2E] mt-1">No tool resale.</div>
+            </div>
+            <div class="p-6 clean-card stat-card">
+                <div class="text-[#00D1C1] font-display font-bold text-xl mb-2">04</div>
+                <div class="font-bold text-sm text-[#0B0B0B]">Clear Exits</div>
+                <div class="text-xs text-[#2E2E2E] mt-1">We build to hand off.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Tiers -->
+    <section class="max-w-7xl mx-auto px-6 pb-24">
+        <div class="mb-12 border-b border-gray-200 pb-4">
+             <h2 class="text-3xl font-bold">Packaged Options</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            
+            <!-- Tier 1: Foundations -->
+            <div class="clean-card p-8 flex flex-col relative group">
+                <div class="mb-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#2E2E2E] opacity-60">Tier 1</span>
+                    <h3 class="text-2xl font-bold mt-1 font-display">Foundations</h3>
+                </div>
+                <p class="text-sm text-[#2E2E2E] mb-6 min-h-[3rem]">Best for small operators and solo businesses needing clarity.</p>
+                
+                <div class="mb-6 pt-6 border-t border-gray-100">
+                    <div class="text-[#0B0B0B] font-bold font-display text-2xl">$500 – $1,000</div>
+                    <div class="text-[#2E2E2E] text-xs font-semibold uppercase mt-1">Flat Fee</div>
+                </div>
+
+                <ul class="text-sm space-y-3 mb-8 text-[#2E2E2E] flex-grow">
+                    <li class="flex items-start"><span class="text-[#00D1C1] font-bold mr-2">✓</span> Full Diagnostics</li>
+                    <li class="flex items-start"><span class="text-[#00D1C1] font-bold mr-2">✓</span> Light Architecture Recs</li>
+                    <li class="flex items-start"><span class="text-[#00D1C1] font-bold mr-2">✓</span> Core Documentation</li>
+                </ul>
+                
+                <a href="https://meetings-na2.hubspot.com/hunter-newbold" class="btn-primary py-3 text-center text-sm bg-gray-200 text-[#0B0B0B] hover:bg-gray-300">Book Foundations</a>
+            </div>
+
+            <!-- Tier 2: Systems Rebuild -->
+            <div class="clean-card p-8 flex flex-col relative group border-t-4 border-t-[#00D1C1]">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#00D1C1] text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wide shadow-sm">Recommended</div>
+                <div class="mb-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#00D1C1]">Tier 2</span>
+                    <h3 class="text-3xl font-bold mt-1 font-display">Systems Rebuild</h3>
+                </div>
+                <p class="text-sm text-[#2E2E2E] mb-6 min-h-[3rem]">Best for growing businesses with fragmented tools.</p>
+                
+                <div class="mb-6 pt-6 border-t border-gray-100">
+                    <div class="text-[#0B0B0B] font-bold font-display text-2xl">$2,000 – $5,000</div>
+                    <div class="text-[#2E2E2E] text-xs font-semibold uppercase mt-1">Project Base</div>
+                </div>
+
+                <ul class="text-sm space-y-3 mb-8 text-[#2E2E2E] flex-grow">
+                    <li class="flex items-start"><span class="text-[#00D1C1] font-bold mr-2">✓</span> Full Diagnostics</li>
+                    <li class="flex items-start"><span class="text-[#00D1C1] font-bold mr-2">✓</span> Architecture & Refactor Plan</li>
+                    <li class="flex items-start"><span class="text-[#00D1C1] font-bold mr-2">✓</span> Full Implementation</li>
+                    <li class="flex items-start"><span class="text-[#00D1C1] font-bold mr-2">✓</span> Full Documentation</li>
+                </ul>
+                
+                <a href="https://meetings-na2.hubspot.com/hunter-newbold" class="btn-primary py-3 text-center text-sm shadow-lg shadow-[#00D1C1]/20">Start Rebuild</a>
+            </div>
+
+            <!-- Tier 3: Infrastructure Partner -->
+            <div class="clean-card p-8 flex flex-col relative group">
+                <div class="mb-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#2E2E2E] opacity-60">Tier 3</span>
+                    <h3 class="text-2xl font-bold mt-1 font-display">Infra Partner</h3>
+                </div>
+                <p class="text-sm text-[#2E2E2E] mb-6 min-h-[3rem]">Periodic guidance for businesses that don't need full-time IT.</p>
+                
+                <div class="mb-6 pt-6 border-t border-gray-100">
+                    <div class="text-[#0B0B0B] font-bold font-display text-2xl">$200 – $500</div>
+                    <div class="text-[#2E2E2E] text-xs font-semibold uppercase mt-1">Per Month</div>
+                </div>
+
+                <ul class="text-sm space-y-3 mb-8 text-[#2E2E2E] flex-grow">
+                    <li class="flex items-start"><span class="text-[#00D1C1] font-bold mr-2">✓</span> Initial Systems Audit</li>
+                    <li class="flex items-start"><span class="text-[#00D1C1] font-bold mr-2">✓</span> Quarterly Reviews</li>
+                    <li class="flex items-start"><span class="text-[#00D1C1] font-bold mr-2">✓</span> Advisory Access</li>
+                    <li class="flex items-start text-gray-400 text-xs mt-2 italic">Excludes emergency on-call</li>
+                </ul>
+                
+                <a href="https://meetings-na2.hubspot.com/hunter-newbold" class="btn-primary py-3 text-center text-sm bg-gray-200 text-[#0B0B0B] hover:bg-gray-300">Partner Up</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Core Categories Details -->
+    <section class="max-w-7xl mx-auto px-6 pb-24">
+        <div class="mb-12 border-b border-gray-200 pb-4">
+             <h2 class="text-3xl font-bold">Core Capabilities</h2>
+             <p class="text-[#2E2E2E] mt-2">The ingredients that make up our service packages.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            
+            <div class="clean-card p-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-8 rounded-full bg-[#E0F7F5] flex items-center justify-center text-[#00D1C1] font-bold">A</div>
+                    <h3 class="text-xl font-bold font-display">Diagnostics & Assessment</h3>
+                </div>
+                <p class="text-sm text-[#2E2E2E] mb-4">Establish a clear, shared understanding of your systems and constraints.</p>
+                <div class="text-xs bg-gray-50 p-3 rounded text-[#2E2E2E] font-mono border border-gray-100">
+                    Inventory • Risk Assessment • Tech Debt ID
+                </div>
+            </div>
+
+            <div class="clean-card p-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-8 rounded-full bg-[#E0F7F5] flex items-center justify-center text-[#00D1C1] font-bold">B</div>
+                    <h3 class="text-xl font-bold font-display">Architecture & Refactoring</h3>
+                </div>
+                <p class="text-sm text-[#2E2E2E] mb-4">Design infrastructure so it is coherent, right-sized, and maintainable.</p>
+                <div class="text-xs bg-gray-50 p-3 rounded text-[#2E2E2E] font-mono border border-gray-100">
+                    Target Design • Tool Selection • Lifecycle Plan
+                </div>
+            </div>
+
+            <div class="clean-card p-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-8 rounded-full bg-[#E0F7F5] flex items-center justify-center text-[#00D1C1] font-bold">C</div>
+                    <h3 class="text-xl font-bold font-display">Implementation & Build</h3>
+                </div>
+                <p class="text-sm text-[#2E2E2E] mb-4">Execute the approved architecture with minimal disruption and maximum clarity.</p>
+                <div class="text-xs bg-gray-50 p-3 rounded text-[#2E2E2E] font-mono border border-gray-100">
+                    Config • Data Migration • Testing • Change Logs
+                </div>
+            </div>
+
+            <div class="clean-card p-8 border-l-4 border-l-[#00D1C1]">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-8 rounded-full bg-[#E0F7F5] flex items-center justify-center text-[#00D1C1] font-bold">D</div>
+                    <h3 class="text-xl font-bold font-display">Documentation (First-Class)</h3>
+                </div>
+                <p class="text-sm text-[#2E2E2E] mb-4">Ensure you can operate your systems independently. Documentation is never optional.</p>
+                <div class="text-xs bg-gray-50 p-3 rounded text-[#2E2E2E] font-mono border border-gray-100">
+                    Plain-Language Docs • Credentials • Escalation Guides
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-gray-200 bg-white text-center md:text-left">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-xs text-[#2E2E2E] space-y-2 text-center md:text-left">
+                <p class="font-bold uppercase tracking-wider text-[#0B0B0B]">HKNWBLD SOLUTIONS // SLC</p>
+                <p>&copy; 2025 // Build. Share. Repeat.</p>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                 <a href="https://x.com/hunterknewbold" class="font-mono font-bold text-black lowercase text-xs hover:text-[#00D1C1] transition-colors">@hunterknewbold</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            const canvas = document.getElementById('bg-canvas');
+            const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            const scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0xF4F4F6, 0.02);
+
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 1, 5);
+            camera.rotation.x = -0.1;
+
+            const geometry = new THREE.IcosahedronGeometry(1, 0);
+            
+            const material = new THREE.MeshBasicMaterial({ 
+                color: 0x2E2E2E, 
+                wireframe: true,
+                transparent: true,
+                opacity: 0.08
+            });
+
+            const shapes = [];
+            for (let i = 0; i < 6; i++) {
+                const mesh = new THREE.Mesh(geometry, material);
+                mesh.position.x = (Math.random() - 0.5) * 16;
+                mesh.position.y = (Math.random() - 0.5) * 12;
+                mesh.position.z = (Math.random() - 0.5) * 10;
+                mesh.scale.setScalar(Math.random() * 2 + 0.5);
+                scene.add(mesh);
+                shapes.push(mesh);
+            }
+
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                shapes.forEach((shape, i) => {
+                    shape.rotation.x += 0.0005 * (i + 1);
+                    shape.rotation.y += 0.0005 * (i + 1);
+                });
+
+                renderer.render(scene, camera);
+            }
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            animate();
+        }
+    </script>
+</body>
+</html>
